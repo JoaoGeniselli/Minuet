@@ -32,5 +32,29 @@
     <string name="str_song_form_not_found">Música não encontrada.</string>
 
     <string name="str_setlists_title">Setlists</string>
-    <string name="str_setlists_placeholder">Lista de setlists — em construção</string>
+
+    <string name="str_setlist_list_add_action">Adicionar setlist</string>
+    <string name="str_setlist_list_empty_title">Nenhuma setlist cadastrada</string>
+    <string name="str_setlist_list_empty_message">Toque no botão + para criar sua primeira setlist.</string>
+    <string name="str_setlist_list_error_message">Não foi possível carregar as setlists.</string>
+    <string name="str_setlist_list_error_retry">Tentar novamente</string>
+    <string name="str_setlist_list_item_songs_count_format">%1$d músicas</string>
+
+    <string name="str_setlist_form_title_new">Nova setlist</string>
+    <string name="str_setlist_form_title_edit">Editar setlist</string>
+    <string name="str_setlist_form_field_title">Título</string>
+    <string name="str_setlist_form_field_tags">Tags (separadas por vírgula)</string>
+    <string name="str_setlist_form_title_required_error">O título é obrigatório</string>
+    <string name="str_setlist_form_songs_section_title">Músicas</string>
+    <string name="str_setlist_form_songs_empty_message">Nenhuma música adicionada ainda.</string>
+    <string name="str_setlist_form_add_songs_action">Adicionar músicas</string>
+    <string name="str_setlist_form_remove_song_action">Remover música</string>
+    <string name="str_setlist_form_picker_title">Selecionar músicas</string>
+    <string name="str_setlist_form_picker_confirm_action">Adicionar</string>
+    <string name="str_setlist_form_save_action">Salvar</string>
+    <string name="str_setlist_form_delete_action">Excluir setlist</string>
+    <string name="str_setlist_form_delete_confirm_title">Excluir setlist?</string>
+    <string name="str_setlist_form_delete_confirm_message">Essa ação não pode ser desfeita.</string>
+    <string name="str_setlist_form_delete_cancel_action">Cancelar</string>
+    <string name="str_setlist_form_not_found">Setlist não encontrada.</string>
 </resources>

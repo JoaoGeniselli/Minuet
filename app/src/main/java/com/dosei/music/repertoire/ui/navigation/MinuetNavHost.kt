@@ -5,7 +5,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.dosei.music.repertoire.ui.setlist.SetListsScreen
+import com.dosei.music.repertoire.ui.setlist.SetListFormScreen
+import com.dosei.music.repertoire.ui.setlist.SetListListScreen
 import com.dosei.music.repertoire.ui.song.SongFormScreen
 import com.dosei.music.repertoire.ui.song.SongListScreen
 
@@ -19,13 +20,22 @@ fun MinuetNavHost(navController: NavHostController, modifier: Modifier = Modifie
             )
         }
         composable<Routes.SetLists> {
-            SetListsScreen()
+            SetListListScreen(
+                onSetListClick = { id -> navController.navigate(Routes.EditSetList(id)) },
+                onAddSetListClick = { navController.navigate(Routes.AddSetList) },
+            )
         }
         composable<Routes.EditSong> {
             SongFormScreen(onBack = { navController.popBackStack() })
         }
         composable<Routes.AddSong> {
             SongFormScreen(onBack = { navController.popBackStack() })
+        }
+        composable<Routes.EditSetList> {
+            SetListFormScreen(onBack = { navController.popBackStack() })
+        }
+        composable<Routes.AddSetList> {
+            SetListFormScreen(onBack = { navController.popBackStack() })
         }
     }
 }
