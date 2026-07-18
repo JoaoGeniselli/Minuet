@@ -13,11 +13,23 @@
     <string name="str_song_list_error_retry">Tentar novamente</string>
     <string name="str_song_list_item_bpm_format">%1$d BPM</string>
 
-    <string name="str_song_detail_title">Detalhe da música</string>
-    <string name="str_song_detail_placeholder">Detalhe da música (ID: %1$s) — em construção</string>
-
-    <string name="str_add_song_title">Nova música</string>
-    <string name="str_add_song_placeholder">Cadastro de música — em construção</string>
+    <string name="str_song_form_title_new">Nova música</string>
+    <string name="str_song_form_title_edit">Editar música</string>
+    <string name="str_song_form_field_title">Título</string>
+    <string name="str_song_form_field_artist">Artista</string>
+    <string name="str_song_form_field_tags">Tags (separadas por vírgula)</string>
+    <string name="str_song_form_field_key">Tom</string>
+    <string name="str_song_form_field_tonal_adjustment">Ajuste de tom</string>
+    <string name="str_song_form_field_bpm">BPM</string>
+    <string name="str_song_form_field_notes">Notas</string>
+    <string name="str_song_form_field_content">Cifra / Letra</string>
+    <string name="str_song_form_title_required_error">O título é obrigatório</string>
+    <string name="str_song_form_save_action">Salvar</string>
+    <string name="str_song_form_delete_action">Excluir música</string>
+    <string name="str_song_form_delete_confirm_title">Excluir música?</string>
+    <string name="str_song_form_delete_confirm_message">Essa ação não pode ser desfeita.</string>
+    <string name="str_song_form_delete_cancel_action">Cancelar</string>
+    <string name="str_song_form_not_found">Música não encontrada.</string>
 
     <string name="str_setlists_title">Setlists</string>
     <string name="str_setlists_placeholder">Lista de setlists — em construção</string>
