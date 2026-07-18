@@ -16,8 +16,8 @@ O app é projetado como **smartphone-first**, com suporte a layout adaptativo pa
 
 ### Repertório
 - **Lista de músicas** — visualize todo o repertório com título, artista, tonalidade e andamento
-- **Criação e edição de música** — cadastre título, artista, tags, tonalidade original, BPM, observações e a cifra em formato ChordPro
-- **Visualização de cifra** — renderização inline dos acordes marcados no formato `[Am]Hoje eu [G]quero`, com transposição de tonalidade por semitons
+- **Criação e edição de música** — cadastre título, artista, tags, tonalidade original, BPM, observações e a cifra em texto simples
+- **Visualização de cifra** — exibição do texto da cifra conforme cadastrado, com a tonalidade original e o ajuste em semitons exibidos como referência
 - Ações destrutivas (excluir música) exibem confirmação modal antes de prosseguir
 
 ### Set-Lists
@@ -43,7 +43,7 @@ O app é projetado como **smartphone-first**, com suporte a layout adaptativo pa
 | `tonalAdjustment` | `Int` (0–11) | Semitons transpostos em relação à tonalidade original |
 | `bpm` | `Int?` | Andamento em batidas por minuto |
 | `notes` | `String?` | Observações livres |
-| `content` | `String` | Conteúdo da cifra em formato ChordPro |
+| `content` | `String` | Conteúdo da cifra em texto simples |
 
 ### SetList
 
@@ -83,8 +83,7 @@ app/
 A camada `domain` não possui dependências Android. A abstração dos repositórios prepara o app para integração futura com backend remoto (Firebase).
 
 ### Cifras
-- Formato **ChordPro**: acordes marcados inline no corpo da letra (`[Am]Hoje eu [G]quero`)
-- Renderização e transposição de tonalidade via **ktransposer**
+- Formato **texto simples**: acordes e letra digitados livremente pelo usuário, sem marcação ou parsing especial
 
 ---
 

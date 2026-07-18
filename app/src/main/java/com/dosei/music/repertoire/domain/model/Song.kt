@@ -1,7 +1,7 @@
 package com.dosei.music.repertoire.domain.model
 
 /**
- * A song in the repertoire, including its ChordPro content and tonal metadata.
+ * A song in the repertoire, including its plain-text chord chart content and tonal metadata.
  */
 data class Song(
     val id: String,
