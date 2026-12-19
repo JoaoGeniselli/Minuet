@@ -1,7 +1,9 @@
 package com.dosei.music.repertoire.di
 
+import com.dosei.music.repertoire.data.repository.ChartSettingsRepositoryImpl
 import com.dosei.music.repertoire.data.repository.SetListRepositoryImpl
 import com.dosei.music.repertoire.data.repository.SongRepositoryImpl
+import com.dosei.music.repertoire.domain.repository.ChartSettingsRepository
 import com.dosei.music.repertoire.domain.repository.SetListRepository
 import com.dosei.music.repertoire.domain.repository.SongRepository
 import dagger.Binds
@@ -21,4 +23,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindSetListRepository(impl: SetListRepositoryImpl): SetListRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindChartSettingsRepository(impl: ChartSettingsRepositoryImpl): ChartSettingsRepository
 }

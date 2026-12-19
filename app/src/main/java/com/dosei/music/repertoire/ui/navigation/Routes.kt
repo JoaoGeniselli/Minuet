@@ -10,6 +10,9 @@ sealed interface Routes {
     data object SetLists : Routes
 
     @Serializable
+    data class ViewSong(val id: String) : Routes
+
+    @Serializable
     data class EditSong(val id: String) : Routes
 
     @Serializable

@@ -18,6 +18,9 @@ interface SongDao {
     @Upsert
     suspend fun upsert(song: SongEntity)
 
+    @Query("UPDATE songs SET tonalAdjustment = :tonalAdjustment WHERE id = :id")
+    suspend fun updateTonalAdjustment(id: String, tonalAdjustment: Int)
+
     @Query("DELETE FROM songs WHERE id = :id")
     suspend fun deleteById(id: String)
 }

@@ -145,7 +145,7 @@ class SongFormViewModelTest {
 
         viewModel.effects.test {
             viewModel.onEvent(SongFormUiEvent.Delete)
-            assertEquals(SongFormUiEffect.NavigateBack, awaitItem())
+            assertEquals(SongFormUiEffect.Deleted, awaitItem())
         }
 
         coVerify { deleteSongUseCase("1") }

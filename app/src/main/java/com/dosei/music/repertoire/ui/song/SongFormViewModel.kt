@@ -56,6 +56,7 @@ sealed interface SongFormUiEvent {
 
 sealed interface SongFormUiEffect {
     data object NavigateBack : SongFormUiEffect
+    data object Deleted : SongFormUiEffect
 }
 
 @HiltViewModel
@@ -180,7 +181,7 @@ class SongFormViewModel @Inject constructor(
         val id = songId ?: return
         viewModelScope.launch {
             deleteSongUseCase(id)
-            _effects.send(SongFormUiEffect.NavigateBack)
+            _effects.send(SongFormUiEffect.Deleted)
         }
     }
 }

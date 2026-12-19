@@ -75,6 +75,15 @@ class SongDaoTest {
     }
 
     @Test
+    fun updateTonalAdjustment_changesOnlyThatColumn() = runTest {
+        dao.upsert(song)
+
+        dao.updateTonalAdjustment("1", -2)
+
+        assertEquals(song.copy(tonalAdjustment = -2), dao.getById("1").first())
+    }
+
+    @Test
     fun deleteById_removesRow() = runTest {
         dao.upsert(song)
         dao.deleteById("1")

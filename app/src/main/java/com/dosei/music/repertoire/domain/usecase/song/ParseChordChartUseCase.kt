@@ -10,7 +10,7 @@ import javax.inject.Inject
 class ParseChordChartUseCase @Inject constructor() {
 
     operator fun invoke(content: String): ChordChartHeader {
-        val lines = content.lines()
+        val lines = content.cleanChartText().lines()
         val keyLineIndex = lines.indexOfFirst { KEY_LINE.containsMatchIn(it) }
         if (keyLineIndex < 0) return ChordChartHeader()
 

@@ -46,4 +46,9 @@ class ParseChordChartUseCaseTest {
     fun `handles title only and windows line breaks`() {
         assertEquals(ChordChartHeader(title = "Título", key = "Am"), parse("Título\r\n\r\nTom: Am\r\n"))
     }
+
+    @Test
+    fun `ignores invisible characters`() {
+        assertEquals(ChordChartHeader(title = "Título", key = "C"), parse("\u200BTítulo\n\u200B\n\u200BTom:\u00A0C"))
+    }
 }

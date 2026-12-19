@@ -21,5 +21,8 @@ class SongRepositoryImpl @Inject constructor(
 
     override suspend fun saveSong(song: Song) = dao.upsert(song.toEntity())
 
+    override suspend fun updateTonalAdjustment(id: String, tonalAdjustment: Int) =
+        dao.updateTonalAdjustment(id, tonalAdjustment)
+
     override suspend fun deleteSong(id: String) = dao.deleteById(id)
 }

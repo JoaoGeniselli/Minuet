@@ -30,6 +30,17 @@
     <string name="str_song_form_delete_cancel_action">Cancelar</string>
     <string name="str_song_form_not_found">Música não encontrada.</string>
 
+    <string name="str_song_view_settings_action">Configurações da cifra</string>
+    <string name="str_song_view_key_label">Tom</string>
+    <string name="str_song_view_key_value">%1$s (%2$+d)</string>
+    <string name="str_song_view_key_down_action">Baixar o tom</string>
+    <string name="str_song_view_key_up_action">Subir o tom</string>
+    <string name="str_song_view_zoom_label">Zoom</string>
+    <string name="str_song_view_zoom_value">%1$d%%</string>
+    <string name="str_song_view_zoom_out_action">Diminuir o zoom</string>
+    <string name="str_song_view_zoom_in_action">Aumentar o zoom</string>
+    <string name="str_song_view_edit_action">Editar música</string>
+
     <string name="str_setlists_title">Setlists</string>
 
     <string name="str_setlist_list_add_action">Adicionar setlist</string>

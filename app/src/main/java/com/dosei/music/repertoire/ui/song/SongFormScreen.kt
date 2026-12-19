@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.collect
 @Composable
 fun SongFormScreen(
     onBack: () -> Unit,
+    onDeleted: () -> Unit = onBack,
     modifier: Modifier = Modifier,
     viewModel: SongFormViewModel = hiltViewModel(),
 ) {
@@ -26,6 +27,7 @@ fun SongFormScreen(
         viewModel.effects.collect { effect ->
             when (effect) {
                 SongFormUiEffect.NavigateBack -> onBack()
+                SongFormUiEffect.Deleted -> onDeleted()
             }
         }
     }
