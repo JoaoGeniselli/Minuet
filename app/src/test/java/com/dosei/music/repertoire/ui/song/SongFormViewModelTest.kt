@@ -5,6 +5,7 @@ import app.cash.turbine.test
 import com.dosei.music.repertoire.domain.model.Song
 import com.dosei.music.repertoire.domain.usecase.song.DeleteSongUseCase
 import com.dosei.music.repertoire.domain.usecase.song.GetSongUseCase
+import com.dosei.music.repertoire.domain.usecase.song.ParseChordChartUseCase
 import com.dosei.music.repertoire.domain.usecase.song.SaveSongUseCase
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -36,11 +37,8 @@ class SongFormViewModelTest {
         createdAt = 100L,
         title = "Wonderwall",
         artist = "Oasis",
-        tags = listOf("rock"),
         key = "F#m",
         tonalAdjustment = 0,
-        bpm = 87,
-        notes = "capo 2",
         content = "[Em7]Today is gonna be the day",
     )
 
@@ -56,7 +54,7 @@ class SongFormViewModelTest {
 
     private fun createViewModel(id: String? = null): SongFormViewModel {
         val savedStateHandle = if (id == null) SavedStateHandle() else SavedStateHandle(mapOf("id" to id))
-        return SongFormViewModel(savedStateHandle, getSongUseCase, saveSongUseCase, deleteSongUseCase)
+        return SongFormViewModel(savedStateHandle, getSongUseCase, saveSongUseCase, deleteSongUseCase, ParseChordChartUseCase())
     }
 
     @Test
@@ -77,8 +75,6 @@ class SongFormViewModelTest {
         val state = viewModel.uiState.value as SongFormUiState.Editing
         assertEquals("Wonderwall", state.form.title)
         assertEquals("Oasis", state.form.artist)
-        assertEquals("rock", state.form.tagsText)
-        assertEquals("87", state.form.bpmText)
         assertTrue(state.form.isEditing)
     }
 
@@ -92,13 +88,14 @@ class SongFormViewModelTest {
     }
 
     @Test
-    fun `save with blank title sets error and does not persist`() = runTest {
+    fun `save with blank title and key sets errors and does not persist`() = runTest {
         val viewModel = createViewModel(id = null)
 
         viewModel.onEvent(SongFormUiEvent.Save)
 
         val state = viewModel.uiState.value as SongFormUiState.Editing
         assertTrue(state.form.titleError)
+        assertTrue(state.form.keyError)
         coVerify(exactly = 0) { saveSongUseCase(any()) }
     }
 
@@ -109,8 +106,7 @@ class SongFormViewModelTest {
         coEvery { saveSongUseCase(capture(savedSong)) } returns Unit
 
         viewModel.onEvent(SongFormUiEvent.TitleChanged("New Song"))
-        viewModel.onEvent(SongFormUiEvent.TagsChanged("MPB, Bossa Nova"))
-        viewModel.onEvent(SongFormUiEvent.BpmChanged("not-a-number"))
+        viewModel.onEvent(SongFormUiEvent.KeyChanged("Bm"))
 
         viewModel.effects.test {
             viewModel.onEvent(SongFormUiEvent.Save)
@@ -118,9 +114,9 @@ class SongFormViewModelTest {
         }
 
         assertEquals("New Song", savedSong.captured.title)
-        assertEquals(listOf("MPB", "Bossa Nova"), savedSong.captured.tags)
-        assertEquals(null, savedSong.captured.bpm)
         assertTrue(savedSong.captured.id.isNotBlank())
+        assertEquals(0, savedSong.captured.tonalAdjustment)
+        assertTrue(savedSong.captured.createdAt > 0L)
     }
 
     @Test
@@ -153,5 +149,84 @@ class SongFormViewModelTest {
         }
 
         coVerify { deleteSongUseCase("1") }
+    }
+
+    private fun SongFormViewModel.form() = (uiState.value as SongFormUiState.Editing).form
+
+    private val chart = "Por Que Ele Vive\nPadre Reginaldo Manzotti\n\nTom: C\n\n     D7  G\nDeus enviou\n"
+
+    @Test
+    fun `save with short title does not persist`() = runTest {
+        val viewModel = createViewModel()
+        viewModel.onEvent(SongFormUiEvent.TitleChanged(" Ab "))
+        viewModel.onEvent(SongFormUiEvent.KeyChanged("C"))
+
+        viewModel.onEvent(SongFormUiEvent.Save)
+
+        assertTrue(viewModel.form().titleError)
+        assertEquals(false, viewModel.form().keyError)
+        coVerify(exactly = 0) { saveSongUseCase(any()) }
+    }
+
+    @Test
+    fun `save with invalid key does not persist`() = runTest {
+        val viewModel = createViewModel()
+        viewModel.onEvent(SongFormUiEvent.TitleChanged("Abc"))
+        viewModel.onEvent(SongFormUiEvent.KeyChanged("H"))
+
+        viewModel.onEvent(SongFormUiEvent.Save)
+
+        assertTrue(viewModel.form().keyError)
+        coVerify(exactly = 0) { saveSongUseCase(any()) }
+    }
+
+    @Test
+    fun `pasting a chart fills title, artist and key and saves content untouched`() = runTest {
+        val viewModel = createViewModel()
+        val savedSong = slot<Song>()
+        coEvery { saveSongUseCase(capture(savedSong)) } returns Unit
+
+        viewModel.onEvent(SongFormUiEvent.ContentPasted(chart))
+        viewModel.onEvent(SongFormUiEvent.Save)
+
+        assertEquals("Por Que Ele Vive", savedSong.captured.title)
+        assertEquals("Padre Reginaldo Manzotti", savedSong.captured.artist)
+        assertEquals("C", savedSong.captured.key)
+        assertEquals(chart, savedSong.captured.content)
+    }
+
+    @Test
+    fun `pasting through the text field also fills the header`() = runTest {
+        val viewModel = createViewModel()
+
+        viewModel.onEvent(SongFormUiEvent.ContentChanged(chart))
+
+        assertEquals("Por Que Ele Vive", viewModel.form().title)
+        assertEquals("C", viewModel.form().key)
+    }
+
+    @Test
+    fun `pasting does not overwrite typed fields`() = runTest {
+        val viewModel = createViewModel()
+        viewModel.onEvent(SongFormUiEvent.TitleChanged("Meu título"))
+        viewModel.onEvent(SongFormUiEvent.ArtistChanged("Meu artista"))
+        viewModel.onEvent(SongFormUiEvent.KeyChanged("D"))
+
+        viewModel.onEvent(SongFormUiEvent.ContentPasted(chart))
+
+        assertEquals("Meu título", viewModel.form().title)
+        assertEquals("Meu artista", viewModel.form().artist)
+        assertEquals("D", viewModel.form().key)
+    }
+
+    @Test
+    fun `detected key follows the key line while typing and does not fill the title`() = runTest {
+        val viewModel = createViewModel()
+
+        viewModel.onEvent(SongFormUiEvent.ContentChanged("Tom: B"))
+        viewModel.onEvent(SongFormUiEvent.ContentChanged("Tom: Bm"))
+
+        assertEquals("Bm", viewModel.form().key)
+        assertEquals("", viewModel.form().title)
     }
 }

@@ -40,11 +40,8 @@ class SetListFormViewModelTest {
         createdAt = 0L,
         title = "Águas de Março",
         artist = "Elis Regina",
-        tags = emptyList(),
         key = null,
         tonalAdjustment = 0,
-        bpm = null,
-        notes = null,
         content = "",
     )
     private val song2 = Song(
@@ -52,11 +49,8 @@ class SetListFormViewModelTest {
         createdAt = 0L,
         title = "Garota de Ipanema",
         artist = "Tom Jobim",
-        tags = emptyList(),
         key = null,
         tonalAdjustment = 0,
-        bpm = null,
-        notes = null,
         content = "",
     )
 

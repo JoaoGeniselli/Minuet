@@ -20,11 +20,8 @@ class SongUseCasesTest {
         createdAt = 1L,
         title = "Song",
         artist = "Artist",
-        tags = emptyList(),
         key = null,
         tonalAdjustment = 0,
-        bpm = null,
-        notes = null,
         content = "",
     )
 

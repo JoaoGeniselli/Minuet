@@ -16,7 +16,7 @@ O app é projetado como **smartphone-first**, com suporte a layout adaptativo pa
 
 ### Repertório
 - **Lista de músicas** — visualize todo o repertório com título, artista, tonalidade e andamento
-- **Criação e edição de música** — cadastre título, artista, tags, tonalidade original, BPM, observações e a cifra em texto simples
+- **Criação e edição de música** — cadastre título, artista, tonalidade original e a cifra em texto simples; ao colar uma cifra, o tom, o título e o artista são identificados pelo cabeçalho
 - **Visualização de cifra** — exibição do texto da cifra conforme cadastrado, com a tonalidade original e o ajuste em semitons exibidos como referência
 - Ações destrutivas (excluir música) exibem confirmação modal antes de prosseguir
 
@@ -38,11 +38,8 @@ O app é projetado como **smartphone-first**, com suporte a layout adaptativo pa
 | `createdAt` | `Long` (timestamp) | Data de criação |
 | `title` | `String` | Título da música |
 | `artist` | `String` | Artista ou banda |
-| `tags` | `List<String>` | Estilos, categorias ou etiquetas livres |
 | `key` | `String?` | Tonalidade original (ex: `"C"`, `"G#"`) |
 | `tonalAdjustment` | `Int` (0–11) | Semitons transpostos em relação à tonalidade original |
-| `bpm` | `Int?` | Andamento em batidas por minuto |
-| `notes` | `String?` | Observações livres |
 | `content` | `String` | Conteúdo da cifra em texto simples |
 
 ### SetList

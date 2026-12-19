@@ -23,11 +23,8 @@ class SongRepositoryImplTest {
         createdAt = 100L,
         title = "Wonderwall",
         artist = "Oasis",
-        tags = listOf("rock"),
         key = "F#m",
         tonalAdjustment = 0,
-        bpm = 87,
-        notes = null,
         content = "[Em7]Today is gonna be the day",
     )
 
@@ -39,7 +36,6 @@ class SongRepositoryImplTest {
             val songs = awaitItem()
             assertEquals(1, songs.size)
             assertEquals("Wonderwall", songs.first().title)
-            assertEquals(listOf("rock"), songs.first().tags)
             awaitComplete()
         }
     }
@@ -61,11 +57,8 @@ class SongRepositoryImplTest {
             createdAt = 200L,
             title = "Creep",
             artist = "Radiohead",
-            tags = emptyList(),
             key = "G",
             tonalAdjustment = 2,
-            bpm = 92,
-            notes = "capo 1",
             content = "[G]When you were here before",
         )
         coEvery { dao.upsert(any()) } returns Unit

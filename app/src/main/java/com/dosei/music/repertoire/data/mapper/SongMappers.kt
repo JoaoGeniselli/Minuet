@@ -8,11 +8,8 @@ fun SongEntity.toDomain(): Song = Song(
     createdAt = createdAt,
     title = title,
     artist = artist,
-    tags = tags,
     key = key,
     tonalAdjustment = tonalAdjustment,
-    bpm = bpm,
-    notes = notes,
     content = content,
 )
 
@@ -21,10 +18,7 @@ fun Song.toEntity(): SongEntity = SongEntity(
     createdAt = createdAt,
     title = title,
     artist = artist,
-    tags = tags,
     key = key,
     tonalAdjustment = tonalAdjustment,
-    bpm = bpm,
-    notes = notes,
     content = content,
 )

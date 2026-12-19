@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "7b76442f129cd38fe2ed48bf05225feb",
+    "identityHash": "4e8677a161f2ddbfcd3ef30c259bc59b",
     "entities": [
       {
         "tableName": "songs",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `title` TEXT NOT NULL, `artist` TEXT NOT NULL, `tags` TEXT NOT NULL, `key` TEXT, `tonalAdjustment` INTEGER NOT NULL, `bpm` INTEGER, `notes` TEXT, `content` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `title` TEXT NOT NULL, `artist` TEXT NOT NULL, `key` TEXT, `tonalAdjustment` INTEGER NOT NULL, `content` TEXT NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -33,12 +33,6 @@
             "notNull": true
           },
           {
-            "fieldPath": "tags",
-            "columnName": "tags",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
             "fieldPath": "key",
             "columnName": "key",
             "affinity": "TEXT"
@@ -48,16 +42,6 @@
             "columnName": "tonalAdjustment",
             "affinity": "INTEGER",
             "notNull": true
-          },
-          {
-            "fieldPath": "bpm",
-            "columnName": "bpm",
-            "affinity": "INTEGER"
-          },
-          {
-            "fieldPath": "notes",
-            "columnName": "notes",
-            "affinity": "TEXT"
           },
           {
             "fieldPath": "content",
@@ -118,7 +102,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '7b76442f129cd38fe2ed48bf05225feb')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4e8677a161f2ddbfcd3ef30c259bc59b')"
     ]
   }
 }

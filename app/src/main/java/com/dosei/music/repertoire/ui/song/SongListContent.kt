@@ -154,17 +154,10 @@ fun SongListItem(song: Song, onClick: () -> Unit, modifier: Modifier = Modifier)
     ListItem(
         modifier = modifier.clickable(onClick = onClick),
         headlineContent = { Text(song.title) },
-        supportingContent = { Text(song.artist) },
+        supportingContent = song.artist.takeIf { it.isNotBlank() }?.let { artist -> { Text(artist) } },
         trailingContent = {
             Column(horizontalAlignment = Alignment.End) {
                 song.key?.let { key -> Text(key, style = MaterialTheme.typography.labelLarge) }
-                song.bpm?.let { bpm ->
-                    Text(
-                        text = stringResource(R.string.str_song_list_item_bpm_format, bpm),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
             }
         },
     )
@@ -176,11 +169,8 @@ private val sampleSongs = listOf(
         createdAt = 0L,
         title = "Águas de Março",
         artist = "Elis Regina",
-        tags = listOf("MPB"),
         key = "Bm",
         tonalAdjustment = 0,
-        bpm = 120,
-        notes = null,
         content = "",
     ),
     Song(
@@ -188,11 +178,8 @@ private val sampleSongs = listOf(
         createdAt = 0L,
         title = "Garota de Ipanema",
         artist = "Tom Jobim",
-        tags = listOf("Bossa Nova"),
         key = null,
         tonalAdjustment = 0,
-        bpm = null,
-        notes = null,
         content = "",
     ),
 )

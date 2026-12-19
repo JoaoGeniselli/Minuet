@@ -8,10 +8,7 @@ data class Song(
     val createdAt: Long,
     val title: String,
     val artist: String,
-    val tags: List<String>,
     val key: String?,
     val tonalAdjustment: Int,
-    val bpm: Int?,
-    val notes: String?,
     val content: String,
 )

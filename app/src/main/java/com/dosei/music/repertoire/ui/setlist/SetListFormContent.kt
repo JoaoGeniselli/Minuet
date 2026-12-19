@@ -343,11 +343,8 @@ private val sampleSongs = listOf(
         createdAt = 0L,
         title = "Águas de Março",
         artist = "Elis Regina",
-        tags = listOf("MPB"),
         key = "Bm",
         tonalAdjustment = 0,
-        bpm = 120,
-        notes = null,
         content = "",
     ),
     Song(
@@ -355,11 +352,8 @@ private val sampleSongs = listOf(
         createdAt = 0L,
         title = "Garota de Ipanema",
         artist = "Tom Jobim",
-        tags = listOf("Bossa Nova"),
         key = null,
         tonalAdjustment = 0,
-        bpm = null,
-        notes = null,
         content = "",
     ),
 )

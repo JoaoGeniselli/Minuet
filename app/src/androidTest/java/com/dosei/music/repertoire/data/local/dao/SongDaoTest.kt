@@ -25,11 +25,8 @@ class SongDaoTest {
         createdAt = 100L,
         title = "Wonderwall",
         artist = "Oasis",
-        tags = listOf("rock, brit", "90s"),
         key = "F#m",
         tonalAdjustment = 3,
-        bpm = 87,
-        notes = null,
         content = "[Em7]Today",
     )
 
@@ -48,14 +45,12 @@ class SongDaoTest {
     }
 
     @Test
-    fun upsertAndGetById_roundTripsListsAndFields() = runTest {
+    fun upsertAndGetById_roundTripsFields() = runTest {
         dao.upsert(song)
 
         val loaded = dao.getById("1").first()
 
         assertEquals(song, loaded)
-        // Tags with a comma survive the JSON converter.
-        assertEquals(listOf("rock, brit", "90s"), loaded?.tags)
     }
 
     @Test
