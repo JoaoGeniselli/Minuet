@@ -13,6 +13,8 @@ fun SongViewScreen(
     onBack: () -> Unit,
     onEditClick: () -> Unit,
     modifier: Modifier = Modifier,
+    closesPresentation: Boolean = false,
+    chartModifier: Modifier = Modifier,
     viewModel: SongViewViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -30,5 +32,7 @@ fun SongViewScreen(
             onEditClick()
         },
         modifier = modifier,
+        closesPresentation = closesPresentation,
+        chartModifier = chartModifier,
     )
 }

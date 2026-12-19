@@ -23,7 +23,7 @@ O app é projetado como **smartphone-first**, com suporte a layout adaptativo pa
 ### Set-Lists
 - **Lista de set-lists** — visualize todos os set-lists com título e tags
 - **Criação e edição de set-list** — monte a ordem das músicas com suporte a drag-and-drop
-- **Visualização de set-list** — percorra as músicas na sequência definida, com acesso rápido à cifra de cada uma
+- **Apresentação de set-list** — capa com as músicas, uma tela por música e tela final; toque nas laterais para voltar e avançar, com a tela sempre ligada
 - Ações destrutivas (excluir set-list) exibem confirmação modal antes de prosseguir
 
 ---

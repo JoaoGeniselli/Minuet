@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -15,11 +16,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -41,6 +44,7 @@ import com.dosei.music.repertoire.ui.theme.MinuetTheme
 fun SetListListContent(
     uiState: SetListListUiState,
     onSetListClick: (String) -> Unit,
+    onEditSetListClick: (String) -> Unit,
     onAddSetListClick: () -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
@@ -65,7 +69,7 @@ fun SetListListContent(
             is SetListListUiState.Success -> if (uiState.setLists.isEmpty()) {
                 EmptyState(innerPadding)
             } else {
-                SetListList(innerPadding, uiState.setLists, onSetListClick)
+                SetListList(innerPadding, uiState.setLists, onSetListClick, onEditSetListClick)
             }
         }
     }
@@ -138,19 +142,33 @@ private fun ErrorState(padding: PaddingValues, onRetry: () -> Unit) {
 }
 
 @Composable
-private fun SetListList(padding: PaddingValues, setLists: List<SetList>, onSetListClick: (String) -> Unit) {
+private fun SetListList(
+    padding: PaddingValues,
+    setLists: List<SetList>,
+    onSetListClick: (String) -> Unit,
+    onEditSetListClick: (String) -> Unit,
+) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = padding,
     ) {
         items(setLists, key = { it.id }) { setList ->
-            SetListListItem(setList = setList, onClick = { onSetListClick(setList.id) })
+            SetListListItem(
+                setList = setList,
+                onClick = { onSetListClick(setList.id) },
+                onEditClick = { onEditSetListClick(setList.id) },
+            )
         }
     }
 }
 
 @Composable
-fun SetListListItem(setList: SetList, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun SetListListItem(
+    setList: SetList,
+    onClick: () -> Unit,
+    onEditClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     ListItem(
         modifier = modifier.clickable(onClick = onClick),
         headlineContent = { Text(setList.title) },
@@ -160,13 +178,21 @@ fun SetListListItem(setList: SetList, onClick: () -> Unit, modifier: Modifier = 
             }
         },
         trailingContent = {
-            Text(
-                text = stringResource(
-                    R.string.str_setlist_list_item_songs_count_format,
-                    setList.orderedSongIds.size,
-                ),
-                style = MaterialTheme.typography.labelLarge,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(
+                        R.string.str_setlist_list_item_songs_count_format,
+                        setList.orderedSongIds.size,
+                    ),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+                IconButton(onClick = onEditClick) {
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = stringResource(R.string.str_setlist_list_edit_action),
+                    )
+                }
+            }
         },
     )
 }
@@ -195,6 +221,7 @@ private fun SetListListContentLoadingPreview() {
         SetListListContent(
             uiState = SetListListUiState.Loading,
             onSetListClick = {},
+            onEditSetListClick = {},
             onAddSetListClick = {},
             onRetry = {},
         )
@@ -208,6 +235,7 @@ private fun SetListListContentSuccessPreview() {
         SetListListContent(
             uiState = SetListListUiState.Success(sampleSetLists),
             onSetListClick = {},
+            onEditSetListClick = {},
             onAddSetListClick = {},
             onRetry = {},
         )
@@ -221,6 +249,7 @@ private fun SetListListContentEmptyPreview() {
         SetListListContent(
             uiState = SetListListUiState.Success(emptyList()),
             onSetListClick = {},
+            onEditSetListClick = {},
             onAddSetListClick = {},
             onRetry = {},
         )
@@ -234,6 +263,7 @@ private fun SetListListContentErrorPreview() {
         SetListListContent(
             uiState = SetListListUiState.Error("network error"),
             onSetListClick = {},
+            onEditSetListClick = {},
             onAddSetListClick = {},
             onRetry = {},
         )
@@ -244,6 +274,6 @@ private fun SetListListContentErrorPreview() {
 @Composable
 private fun SetListListItemPreview() {
     MinuetTheme {
-        SetListListItem(setList = sampleSetLists.first(), onClick = {})
+        SetListListItem(setList = sampleSetLists.first(), onClick = {}, onEditClick = {})
     }
 }

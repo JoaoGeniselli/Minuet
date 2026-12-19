@@ -41,6 +41,12 @@
     <string name="str_song_view_zoom_in_action">Aumentar o zoom</string>
     <string name="str_song_view_edit_action">Editar música</string>
 
+    <string name="str_concert_close_action">Sair da apresentação</string>
+    <string name="str_concert_cover_song_format">•  %1$s</string>
+    <string name="str_concert_finished_title">Apresentação finalizada</string>
+    <string name="str_concert_finished_action">Voltar ao início</string>
+    <string name="str_setlist_list_edit_action">Editar setlist</string>
+
     <string name="str_setlists_title">Setlists</string>
 
     <string name="str_setlist_list_add_action">Adicionar setlist</string>

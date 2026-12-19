@@ -11,10 +11,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.dosei.music.repertoire.ui.concert.ConcertMode
 
 @Composable
 fun MinuetApp(modifier: Modifier = Modifier) {
@@ -22,9 +24,17 @@ fun MinuetApp(modifier: Modifier = Modifier) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
 
-    // The chord chart takes the whole screen.
-    val isReading = currentDestination?.hasRoute<Routes.ViewSong>() == true
-    val layoutType = if (isReading) {
+    // Editing a song opened from a presentation is still part of it.
+    val isInConcert = currentDestination.isSlide() ||
+        currentDestination?.hasRoute<Routes.EditSong>() == true &&
+        navController.previousBackStackEntry?.destination.isSlide()
+    if (isInConcert) {
+        ConcertMode()
+    }
+
+    // The chord chart and the presentation take the whole screen.
+    val isFullScreen = isInConcert || currentDestination?.hasRoute<Routes.ViewSong>() == true
+    val layoutType = if (isFullScreen) {
         NavigationSuiteType.None
     } else {
         NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfo())
@@ -62,3 +72,6 @@ fun MinuetApp(modifier: Modifier = Modifier) {
         MinuetNavHost(navController = navController)
     }
 }
+
+private fun NavDestination?.isSlide(): Boolean = this != null &&
+    (hasRoute<Routes.ConcertCover>() || hasRoute<Routes.ConcertSong>() || hasRoute<Routes.ConcertFinished>())

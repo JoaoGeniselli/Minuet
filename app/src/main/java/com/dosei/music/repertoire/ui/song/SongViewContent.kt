@@ -15,6 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CircularProgressIndicator
@@ -75,6 +76,8 @@ fun SongViewContent(
     onBack: () -> Unit,
     onEditClick: () -> Unit,
     modifier: Modifier = Modifier,
+    closesPresentation: Boolean = false,
+    chartModifier: Modifier = Modifier,
 ) {
     var showSettings by rememberSaveable { mutableStateOf(false) }
     val success = uiState as? SongViewUiState.Success
@@ -86,10 +89,17 @@ fun SongViewContent(
                 title = { Text(success?.title.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.str_nav_back),
-                        )
+                        if (closesPresentation) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = stringResource(R.string.str_concert_close_action),
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.str_nav_back),
+                            )
+                        }
                     }
                 },
             )
@@ -108,7 +118,8 @@ fun SongViewContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
+                .padding(innerPadding)
+                .then(chartModifier),
         ) {
             when (uiState) {
                 SongViewUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))

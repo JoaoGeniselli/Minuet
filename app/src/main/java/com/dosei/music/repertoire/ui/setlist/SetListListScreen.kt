@@ -9,6 +9,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 fun SetListListScreen(
     onSetListClick: (String) -> Unit,
+    onEditSetListClick: (String) -> Unit,
     onAddSetListClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SetListListViewModel = hiltViewModel(),
@@ -17,6 +18,7 @@ fun SetListListScreen(
     SetListListContent(
         uiState = uiState,
         onSetListClick = onSetListClick,
+        onEditSetListClick = onEditSetListClick,
         onAddSetListClick = onAddSetListClick,
         onRetry = { viewModel.onEvent(SetListListUiEvent.Retry) },
         modifier = modifier,
