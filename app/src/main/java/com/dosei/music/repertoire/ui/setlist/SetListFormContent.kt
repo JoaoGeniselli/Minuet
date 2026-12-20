@@ -172,7 +172,8 @@ private fun SetListFormFields(padding: PaddingValues, form: SetListFormState, on
     val songsById = remember(form.availableSongs) { form.availableSongs.associateBy { it.id } }
     val lazyListState = rememberLazyListState()
     val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
-        onEvent(SetListFormUiEvent.MoveSong(from.index, to.index))
+        // Lazy list indices also count the form fields above the songs, so identify the songs by their keys.
+        onEvent(SetListFormUiEvent.MoveSong(from.key as String, to.key as String))
     }
 
     LazyColumn(

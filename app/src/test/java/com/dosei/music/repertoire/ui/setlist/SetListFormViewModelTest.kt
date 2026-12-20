@@ -221,10 +221,20 @@ class SetListFormViewModelTest {
         viewModel.onEvent(SetListFormUiEvent.TogglePickerSong("2"))
         viewModel.onEvent(SetListFormUiEvent.ConfirmSongPicker)
 
-        viewModel.onEvent(SetListFormUiEvent.MoveSong(fromIndex = 0, toIndex = 1))
+        viewModel.onEvent(SetListFormUiEvent.MoveSong(fromSongId = "1", toSongId = "2"))
 
         val state = viewModel.uiState.value as SetListFormUiState.Editing
         assertEquals(listOf("2", "1"), state.form.orderedSongIds)
+    }
+
+    @Test
+    fun `move song with an id outside the set list keeps the order`() = runTest {
+        every { getSetListUseCase("1") } returns flowOf(existingSetList.copy(orderedSongIds = listOf("1", "2")))
+        val viewModel = createViewModel(id = "1")
+
+        viewModel.onEvent(SetListFormUiEvent.MoveSong(fromSongId = "2", toSongId = "missing"))
+
+        assertEquals(listOf("1", "2"), viewModel.form().orderedSongIds)
     }
 
     private fun SetListFormViewModel.form() = (uiState.value as SetListFormUiState.Editing).form

@@ -53,7 +53,7 @@ sealed interface SetListFormUiEvent {
     data class TogglePickerSong(val songId: String) : SetListFormUiEvent
     data object ConfirmSongPicker : SetListFormUiEvent
     data class RemoveSong(val songId: String) : SetListFormUiEvent
-    data class MoveSong(val fromIndex: Int, val toIndex: Int) : SetListFormUiEvent
+    data class MoveSong(val fromSongId: String, val toSongId: String) : SetListFormUiEvent
     data class ShowLabelEditor(val songId: String) : SetListFormUiEvent
     data object DismissLabelEditor : SetListFormUiEvent
     data class SetLabel(val songId: String, val label: String) : SetListFormUiEvent
@@ -137,7 +137,7 @@ class SetListFormViewModel @Inject constructor(
                 ),
             )
             is SetListFormUiEvent.MoveSong ->
-                updateForm(form.copy(orderedSongIds = moveSong(form.orderedSongIds, event.fromIndex, event.toIndex)))
+                updateForm(form.copy(orderedSongIds = moveSong(form.orderedSongIds, event.fromSongId, event.toSongId)))
             is SetListFormUiEvent.ShowLabelEditor -> updateForm(form.copy(labelEditorSongId = event.songId))
             SetListFormUiEvent.DismissLabelEditor -> updateForm(form.copy(labelEditorSongId = null))
             is SetListFormUiEvent.SetLabel -> setLabel(form, event.songId, event.label)
@@ -160,8 +160,10 @@ class SetListFormViewModel @Inject constructor(
     private fun togglePicked(form: SetListFormState, songId: String): Set<String> =
         if (songId in form.pickerSelectedIds) form.pickerSelectedIds - songId else form.pickerSelectedIds + songId
 
-    private fun moveSong(ids: List<String>, fromIndex: Int, toIndex: Int): List<String> {
-        if (fromIndex == toIndex) return ids
+    private fun moveSong(ids: List<String>, fromSongId: String, toSongId: String): List<String> {
+        val fromIndex = ids.indexOf(fromSongId)
+        val toIndex = ids.indexOf(toSongId)
+        if (fromIndex == -1 || toIndex == -1) return ids
         return ids.toMutableList().apply { add(toIndex, removeAt(fromIndex)) }
     }
 
