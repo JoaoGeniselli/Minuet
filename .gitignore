@@ -21,6 +21,7 @@ out/
 # Local config — never commit
 local.properties
 secret.properties
+google-services.json
 
 # =============================================================================
 # Gradle

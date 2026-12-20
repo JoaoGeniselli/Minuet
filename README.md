@@ -14,6 +14,10 @@ O app é projetado como **smartphone-first**, com suporte a layout adaptativo pa
 
 ## Funcionalidades
 
+### Conta
+- **Login com e-mail e senha** — obrigatório no primeiro uso; a sessão fica salva e funciona offline. Não há cadastro no app, e a senha pode ser redefinida por e-mail
+- Os dados continuam apenas no aparelho e não são separados por conta
+
 ### Repertório
 - **Lista de músicas** — visualize todo o repertório com título, artista, tonalidade e andamento
 - **Criação e edição de música** — cadastre título, artista, tonalidade original e a cifra em texto simples; ao colar uma cifra, o tom, o título e o artista são identificados pelo cabeçalho
@@ -54,6 +58,18 @@ O app é projetado como **smartphone-first**, com suporte a layout adaptativo pa
 
 ---
 
+## Configuração do Firebase
+
+O build precisa de `app/google-services.json`, que não é versionado.
+
+1. No [console do Firebase](https://console.firebase.google.com), crie um projeto (ou abra o existente) e adicione um app Android com o package `com.dosei.music.repertoire`.
+2. Em Authentication → Sign-in method, ative o provedor **Email/Password**.
+3. Baixe o `google-services.json` e salve em `app/`.
+4. Crie as contas em Authentication → Users → **Add user**.
+5. Em Authentication → Settings → User actions, desmarque **Enable create (sign-up)**, para que ninguém crie contas pela API.
+
+---
+
 ## Tech Stack e Arquitetura
 
 ### Plataforma
@@ -87,7 +103,7 @@ A camada `domain` não possui dependências Android. A abstração dos repositó
 ## Roadmap
 
 - [ ] Sincronização na nuvem via Firebase Firestore
-- [ ] Autenticação de usuário (Firebase Auth)
+- [x] Autenticação de usuário (Firebase Auth)
 - [ ] Compartilhamento de músicas e set-lists
 - [ ] Modo de apresentação (tela cheia, auto-scroll)
 - [ ] Suporte a múltiplos instrumentos / afinações alternativas

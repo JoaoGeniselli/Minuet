@@ -19,7 +19,7 @@ import androidx.navigation.compose.rememberNavController
 import com.dosei.music.repertoire.ui.concert.ConcertMode
 
 @Composable
-fun MinuetApp(modifier: Modifier = Modifier) {
+fun MinuetApp(onSignOut: () -> Unit, modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -69,7 +69,7 @@ fun MinuetApp(modifier: Modifier = Modifier) {
             }
         },
     ) {
-        MinuetNavHost(navController = navController)
+        MinuetNavHost(navController = navController, onSignOut = onSignOut)
     }
 }
 

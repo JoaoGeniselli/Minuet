@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun SongListScreen(
     onSongClick: (String) -> Unit,
     onAddSongClick: () -> Unit,
+    onSignOut: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SongListViewModel = hiltViewModel(),
 ) {
@@ -19,6 +20,7 @@ fun SongListScreen(
         onSongClick = onSongClick,
         onAddSongClick = onAddSongClick,
         onRetry = { viewModel.onEvent(SongListUiEvent.Retry) },
+        onSignOut = onSignOut,
         modifier = modifier,
     )
 }

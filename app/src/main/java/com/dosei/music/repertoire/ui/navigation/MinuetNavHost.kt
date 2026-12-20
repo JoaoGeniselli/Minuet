@@ -25,12 +25,17 @@ import com.dosei.music.repertoire.ui.song.SongListScreen
 import com.dosei.music.repertoire.ui.song.SongViewScreen
 
 @Composable
-fun MinuetNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
+fun MinuetNavHost(
+    navController: NavHostController,
+    onSignOut: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     NavHost(navController = navController, startDestination = Routes.Songs, modifier = modifier) {
         composable<Routes.Songs> {
             SongListScreen(
                 onSongClick = { id -> navController.navigate(Routes.ViewSong(id)) },
                 onAddSongClick = { navController.navigate(Routes.AddSong) },
+                onSignOut = onSignOut,
             )
         }
         composable<Routes.SetLists> {

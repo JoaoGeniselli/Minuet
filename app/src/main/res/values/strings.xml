@@ -73,4 +73,20 @@
     <string name="str_setlist_form_delete_confirm_message">Essa ação não pode ser desfeita.</string>
     <string name="str_setlist_form_delete_cancel_action">Cancelar</string>
     <string name="str_setlist_form_not_found">Setlist não encontrada.</string>
+
+    <string name="str_auth_sign_in_action">Entrar</string>
+    <string name="str_auth_email_field">E-mail</string>
+    <string name="str_auth_password_field">Senha</string>
+    <string name="str_auth_password_show_action">Mostrar senha</string>
+    <string name="str_auth_password_hide_action">Ocultar senha</string>
+    <string name="str_auth_forgot_password_action">Esqueci minha senha</string>
+    <string name="str_auth_invalid_credentials_error">E-mail ou senha incorretos.</string>
+    <string name="str_auth_network_error">Sem conexão. Verifique a internet e tente de novo.</string>
+    <string name="str_auth_unknown_error">Não foi possível concluir. Tente novamente em instantes.</string>
+    <string name="str_auth_email_required_error">Informe o e-mail para redefinir a senha.</string>
+    <string name="str_auth_reset_sent_message">Se houver uma conta com esse e-mail, você receberá um link para redefinir a senha.</string>
+    <string name="str_auth_sign_out_action">Sair</string>
+    <string name="str_auth_sign_out_confirm_title">Sair da conta?</string>
+    <string name="str_auth_sign_out_confirm_message">Para usar o app de novo, você precisará informar e-mail e senha, com internet.</string>
+    <string name="str_auth_sign_out_cancel_action">Cancelar</string>
 </resources>
