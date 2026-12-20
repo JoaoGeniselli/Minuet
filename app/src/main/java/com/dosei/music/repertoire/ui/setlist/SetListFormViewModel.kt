@@ -17,6 +17,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -94,6 +95,7 @@ class SetListFormViewModel @Inject constructor(
                     updateForm(current.form.copy(availableSongs = songs))
                 }
             }
+            .catch { }
             .launchIn(viewModelScope)
 
         getSetListsUseCase()
@@ -104,6 +106,7 @@ class SetListFormViewModel @Inject constructor(
                     updateForm(current.form.copy(labelSuggestions = labelSuggestions))
                 }
             }
+            .catch { }
             .launchIn(viewModelScope)
 
         val id = setListId
@@ -177,7 +180,7 @@ class SetListFormViewModel @Inject constructor(
 
     private fun loadSetList(id: String) {
         viewModelScope.launch {
-            val setList = getSetListUseCase(id).firstOrNull()
+            val setList = getSetListUseCase(id).catch { emit(null) }.firstOrNull()
             if (setList == null) {
                 _uiState.value = SetListFormUiState.NotFound
             } else {

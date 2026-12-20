@@ -1,74 +1,59 @@
 package com.dosei.music.repertoire.data.repository
 
 import app.cash.turbine.test
-import com.dosei.music.repertoire.data.local.dao.SetListDao
-import com.dosei.music.repertoire.data.local.entity.SetListEntity
+import com.dosei.music.repertoire.data.remote.SetListRemoteDataSource
 import com.dosei.music.repertoire.domain.model.SetList
-import io.mockk.coEvery
-import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Before
 import org.junit.Test
 
 class SetListRepositoryImplTest {
 
-    private val dao: SetListDao = mockk(relaxed = true)
-    private val repository = SetListRepositoryImpl(dao)
+    private val remote: SetListRemoteDataSource = mockk(relaxed = true)
+    private val repository = SetListRepositoryImpl(remote)
 
-    private val entity = SetListEntity(
-        id = "1",
-        title = "Show de sábado",
-        tags = listOf("acústico"),
-        createdAt = 100L,
-        orderedSongIds = listOf("1", "2"),
-    )
+    private val older = SetList("1", "Ensaio", emptyList(), 100L, emptyList())
+    private val newer = SetList("2", "Missa", emptyList(), 200L, listOf("a"))
+
+    @Before
+    fun setUp() {
+        every { remote.setLists() } returns flowOf(listOf(older, newer))
+    }
 
     @Test
-    fun `getSetLists maps entities to domain`() = runTest {
-        every { dao.getAll() } returns flowOf(listOf(entity))
-
+    fun `getSetLists sorts newest first`() = runTest {
         repository.getSetLists().test {
-            val setLists = awaitItem()
-            assertEquals(1, setLists.size)
-            assertEquals("Show de sábado", setLists.first().title)
-            assertEquals(listOf("1", "2"), setLists.first().orderedSongIds)
+            assertEquals(listOf(newer, older), awaitItem())
             awaitComplete()
         }
     }
 
     @Test
-    fun `getSetList maps null entity to null`() = runTest {
-        every { dao.getById("1") } returns flowOf(null)
-
+    fun `getSetList picks the set-list by id`() = runTest {
         repository.getSetList("1").test {
-            assertEquals(null, awaitItem())
+            assertEquals(older, awaitItem())
+            awaitComplete()
+        }
+        repository.getSetList("missing").test {
+            assertNull(awaitItem())
             awaitComplete()
         }
     }
 
     @Test
-    fun `saveSetList upserts mapped entity`() = runTest {
-        val setList = SetList(
-            id = "2",
-            title = "Ensaio",
-            tags = emptyList(),
-            createdAt = 200L,
-            orderedSongIds = listOf("3"),
-            songLabels = mapOf("3" to "Entrada"),
-        )
-        coEvery { dao.upsert(any()) } returns Unit
-
-        repository.saveSetList(setList)
-
-        coVerify { dao.upsert(match { it.id == "2" && it.title == "Ensaio" && it.songLabels == setList.songLabels }) }
-    }
-
-    @Test
-    fun `deleteSetList delegates to dao`() = runTest {
+    fun `writes are delegated to the data source`() = runTest {
+        repository.saveSetList(older)
         repository.deleteSetList("1")
-        coVerify { dao.deleteById("1") }
+
+        verify {
+            remote.save(older)
+            remote.delete("1")
+        }
     }
 }

@@ -18,7 +18,7 @@ Follow **Clean Architecture** with **MVVM** on the presentation layer.
 ```
 app/
 └── src/main/java/com/dosei/music/repertoire/
-    ├── data/           # Implementations: repositories, DAOs, remote sources, mappers
+    ├── data/           # Implementations: repositories, remote sources, mappers
     ├── domain/         # Business logic: entities, use cases, repository interfaces
     ├── ui/             # Presentation: screens, ViewModels, Composables, navigation
     │   ├── theme/      # Theme, Color, Type, Shape
@@ -42,7 +42,7 @@ app/
 | DI | Hilt |
 | Navigation | Navigation Compose |
 | Async | Kotlin Coroutines + Flow |
-| Local DB | Room |
+| Storage | Cloud Firestore (its persistent cache is the offline storage) |
 | ViewModel | `androidx.lifecycle:lifecycle-viewmodel-compose` |
 | State | `StateFlow` / `UiState` sealed class |
 
@@ -94,7 +94,7 @@ sealed interface SongListUiState {
 ## Testing
 
 - **Unit tests** (`src/test/`): test use cases and ViewModels. Use JUnit4 + MockK + Turbine for Flow testing.
-- **Integration tests** (`src/androidTest/`): test Room DAOs and navigation flows. Use AndroidX Test.
+- **Integration tests** (`src/androidTest/`): test Firestore data sources and rules (Firebase emulators) and navigation flows. Use AndroidX Test.
 - **UI tests**: use Compose Testing APIs (`composeTestRule`).
 - Aim for use cases and ViewModels to have > 80% coverage.
 - Test file mirrors source: `SongListViewModel` → `SongListViewModelTest`.
@@ -102,7 +102,8 @@ sealed interface SongListUiState {
 ### Run tests
 ```bash
 ./gradlew test                        # unit tests
-./gradlew connectedAndroidTest        # instrumented tests
+# instrumented tests: Android emulator only, never a real device (it uninstalls the app)
+firebase emulators:exec --only auth,firestore --project demo-minuet "./gradlew connectedDebugAndroidTest"
 ./gradlew lint                        # static analysis
 ```
 

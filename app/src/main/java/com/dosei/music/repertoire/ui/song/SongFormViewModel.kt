@@ -14,6 +14,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
@@ -131,7 +132,7 @@ class SongFormViewModel @Inject constructor(
 
     private fun loadSong(id: String) {
         viewModelScope.launch {
-            val song = getSongUseCase(id).firstOrNull()
+            val song = getSongUseCase(id).catch { emit(null) }.firstOrNull()
             if (song == null) {
                 _uiState.value = SongFormUiState.NotFound
             } else {

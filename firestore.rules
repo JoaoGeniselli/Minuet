@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember() {
+      return signedIn() && request.auth.uid in resource.data.memberIds;
+    }
+
+    function isOwner() {
+      return signedIn() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // A new document belongs to whoever creates it and is not shared with anyone.
+    function createsOwnDocument() {
+      return signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.memberIds == [request.auth.uid];
+    }
+
+    // Sharing is not available yet, so owner and members cannot change.
+    function ownerKeepingMembers() {
+      return isOwner()
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.memberIds == resource.data.memberIds;
+    }
+
+    match /songs/{songId} {
+      allow read: if isMember();
+      allow create: if createsOwnDocument();
+      allow update: if ownerKeepingMembers();
+      allow delete: if isOwner();
+    }
+
+    match /setlists/{setListId} {
+      allow read: if isMember();
+      allow create: if createsOwnDocument();
+      allow update: if ownerKeepingMembers();
+      allow delete: if isOwner();
+    }
+
+    match /users/{userId}/songPrefs/{songId} {
+      allow read, write: if signedIn() && request.auth.uid == userId;
+    }
+  }
+}

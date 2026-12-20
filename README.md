@@ -16,7 +16,8 @@ O app é projetado como **smartphone-first**, com suporte a layout adaptativo pa
 
 ### Conta
 - **Login com e-mail e senha** — obrigatório no primeiro uso; a sessão fica salva e funciona offline. Não há cadastro no app, e a senha pode ser redefinida por e-mail
-- Os dados continuam apenas no aparelho e não são separados por conta
+- Músicas e set-lists ficam no Cloud Firestore, separados por conta; o app funciona offline e sincroniza quando há rede
+- O ajuste de tom é pessoal de cada usuário
 
 ### Repertório
 - **Lista de músicas** — visualize todo o repertório com título, artista, tonalidade e andamento
@@ -72,13 +73,22 @@ O build precisa de `app/google-services.json`, que não é versionado.
 
 ---
 
+## Configuração do Firestore
+
+1. No console, abra **Firestore Database** → **Create database**: edição Standard, ID `(default)`, local `southamerica-east1`, modo Production.
+2. Na aba **Rules**, cole o conteúdo de [`firestore.rules`](firestore.rules) e publique. Repita sempre que o arquivo mudar.
+
+Estrutura: `songs/{id}` e `setlists/{id}` (com `ownerId` e `memberIds`, prontos para compartilhamento) e `users/{uid}/songPrefs/{songId}` (ajuste de tom).
+
+---
+
 ## Tech Stack e Arquitetura
 
 ### Plataforma
 - **Linguagem**: Kotlin
 - **UI**: Jetpack Compose + Material3
 - **Layout adaptativo**: `ListDetailPaneScaffold` para suporte a tablets
-- **Banco de dados local**: Room
+- **Armazenamento**: Cloud Firestore, com cache local persistente
 - **Injeção de dependência**: Hilt
 - **Navegação**: Navigation Compose
 - **Assíncrono**: Coroutines + Flow
@@ -89,13 +99,13 @@ Segue **Clean Architecture** com **MVVM** na camada de apresentação:
 ```
 app/
 └── src/main/java/com/dosei/music/repertoire/
-    ├── data/    # Repositórios, DAOs, mappers
+    ├── data/    # Repositórios, fontes de dados do Firestore
     ├── domain/  # Entidades, use cases, interfaces de repositório (puro Kotlin)
     ├── ui/      # Screens, ViewModels, Composables, navegação
     └── di/      # Módulos Hilt
 ```
 
-A camada `domain` não possui dependências Android. A abstração dos repositórios prepara o app para integração futura com backend remoto (Firebase).
+A camada `domain` não possui dependências Android. A abstração dos repositórios prepara o app do Firestore.
 
 ### Cifras
 - Formato **texto simples**: acordes e letra digitados livremente pelo usuário, sem marcação ou parsing especial
@@ -104,7 +114,7 @@ A camada `domain` não possui dependências Android. A abstração dos repositó
 
 ## Roadmap
 
-- [ ] Sincronização na nuvem via Firebase Firestore
+- [x] Sincronização na nuvem via Firebase Firestore
 - [x] Autenticação de usuário (Firebase Auth)
 - [ ] Compartilhamento de músicas e set-lists
 - [ ] Modo de apresentação (tela cheia, auto-scroll)

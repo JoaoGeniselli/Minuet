@@ -1,25 +1,24 @@
 package com.dosei.music.repertoire.data.repository
 
-import com.dosei.music.repertoire.data.local.dao.SetListDao
-import com.dosei.music.repertoire.data.mapper.toDomain
-import com.dosei.music.repertoire.data.mapper.toEntity
+import com.dosei.music.repertoire.data.remote.SetListRemoteDataSource
 import com.dosei.music.repertoire.domain.model.SetList
 import com.dosei.music.repertoire.domain.repository.SetListRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class SetListRepositoryImpl @Inject constructor(
-    private val dao: SetListDao,
+    private val remote: SetListRemoteDataSource,
 ) : SetListRepository {
 
     override fun getSetLists(): Flow<List<SetList>> =
-        dao.getAll().map { entities -> entities.map { it.toDomain() } }
+        remote.setLists().map { setLists -> setLists.sortedByDescending { it.createdAt } }
 
     override fun getSetList(id: String): Flow<SetList?> =
-        dao.getById(id).map { it?.toDomain() }
+        remote.setLists().map { setLists -> setLists.find { it.id == id } }.distinctUntilChanged()
 
-    override suspend fun saveSetList(setList: SetList) = dao.upsert(setList.toEntity())
+    override suspend fun saveSetList(setList: SetList) = remote.save(setList)
 
-    override suspend fun deleteSetList(id: String) = dao.deleteById(id)
+    override suspend fun deleteSetList(id: String) = remote.delete(id)
 }
