@@ -39,6 +39,10 @@ android {
     buildFeatures {
         compose = true
     }
+    sourceSets {
+        // MigrationTestHelper reads the exported Room schemas from the test assets.
+        getByName("androidTest").assets.directories.add("schemas")
+    }
 }
 
 ksp {

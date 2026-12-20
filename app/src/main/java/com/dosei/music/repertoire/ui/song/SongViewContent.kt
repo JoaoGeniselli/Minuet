@@ -78,6 +78,7 @@ fun SongViewContent(
     modifier: Modifier = Modifier,
     closesPresentation: Boolean = false,
     chartModifier: Modifier = Modifier,
+    subtitle: String? = null,
 ) {
     var showSettings by rememberSaveable { mutableStateOf(false) }
     val success = uiState as? SongViewUiState.Success
@@ -86,7 +87,20 @@ fun SongViewContent(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text(success?.title.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = {
+                    Column {
+                        Text(success?.title.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (subtitle != null) {
+                            Text(
+                                text = subtitle,
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         if (closesPresentation) {
@@ -289,6 +303,21 @@ private val sampleState = SongViewUiState.Success(
 private fun SongViewContentPreview() {
     MinuetTheme {
         SongViewContent(uiState = sampleState, onEvent = {}, onBack = {}, onEditClick = {})
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SongViewContentPresentationPreview() {
+    MinuetTheme {
+        SongViewContent(
+            uiState = sampleState,
+            onEvent = {},
+            onBack = {},
+            onEditClick = {},
+            closesPresentation = true,
+            subtitle = "[Entrada]",
+        )
     }
 }
 

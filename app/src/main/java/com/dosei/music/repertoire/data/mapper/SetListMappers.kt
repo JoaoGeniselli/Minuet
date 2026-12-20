@@ -9,6 +9,7 @@ fun SetListEntity.toDomain(): SetList = SetList(
     tags = tags,
     createdAt = createdAt,
     orderedSongIds = orderedSongIds,
+    songLabels = songLabels,
 )
 
 fun SetList.toEntity(): SetListEntity = SetListEntity(
@@ -17,4 +18,5 @@ fun SetList.toEntity(): SetListEntity = SetListEntity(
     tags = tags,
     createdAt = createdAt,
     orderedSongIds = orderedSongIds,
+    songLabels = songLabels,
 )

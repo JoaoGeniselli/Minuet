@@ -15,7 +15,11 @@ import javax.inject.Inject
 sealed interface ConcertUiState {
     data object Loading : ConcertUiState
     data object NotFound : ConcertUiState
-    data class Success(val title: String, val songs: List<Song>) : ConcertUiState {
+    data class Success(
+        val title: String,
+        val songs: List<Song>,
+        val songLabels: Map<String, String> = emptyMap(),
+    ) : ConcertUiState {
 
         /**
          * The song that follows [currentSongId], or the first one when it is `null` (the cover).
@@ -41,7 +45,7 @@ class ConcertViewModel @Inject constructor(
                 if (result == null) {
                     ConcertUiState.NotFound
                 } else {
-                    ConcertUiState.Success(result.setList.title, result.songs)
+                    ConcertUiState.Success(result.setList.title, result.songs, result.setList.songLabels)
                 }
             }
             .stateIn(viewModelScope, SharingStarted.Eagerly, ConcertUiState.Loading)

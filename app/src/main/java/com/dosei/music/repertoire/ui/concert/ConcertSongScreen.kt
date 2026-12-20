@@ -3,8 +3,10 @@ package com.dosei.music.repertoire.ui.concert
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dosei.music.repertoire.R
 import com.dosei.music.repertoire.ui.song.SongViewScreen
 
 /**
@@ -23,7 +25,9 @@ fun ConcertSongScreen(
     viewModel: ConcertViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val label = (uiState as? ConcertUiState.Success)?.songLabels?.get(songId)
     SongViewScreen(
+        subtitle = label?.let { stringResource(R.string.str_song_label_format, it) },
         onBack = onClose,
         onEditClick = onEditClick,
         closesPresentation = true,

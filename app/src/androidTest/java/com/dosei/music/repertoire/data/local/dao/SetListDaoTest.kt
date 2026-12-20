@@ -26,6 +26,7 @@ class SetListDaoTest {
         tags = listOf("gospel"),
         createdAt = 100L,
         orderedSongIds = listOf("song-3", "song-1", "song-2"),
+        songLabels = mapOf("song-3" to "Entrada"),
     )
 
     @Before

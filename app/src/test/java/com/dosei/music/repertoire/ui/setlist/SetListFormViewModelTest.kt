@@ -6,6 +6,7 @@ import com.dosei.music.repertoire.domain.model.SetList
 import com.dosei.music.repertoire.domain.model.Song
 import com.dosei.music.repertoire.domain.usecase.setlist.DeleteSetListUseCase
 import com.dosei.music.repertoire.domain.usecase.setlist.GetSetListUseCase
+import com.dosei.music.repertoire.domain.usecase.setlist.GetSetListsUseCase
 import com.dosei.music.repertoire.domain.usecase.setlist.SaveSetListUseCase
 import com.dosei.music.repertoire.domain.usecase.song.GetSongsUseCase
 import io.mockk.coEvery
@@ -23,6 +24,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -54,6 +56,8 @@ class SetListFormViewModelTest {
         content = "",
     )
 
+    private val getSetListsUseCase: GetSetListsUseCase = mockk()
+
     private val existingSetList = SetList(
         id = "1",
         title = "Show de sábado",
@@ -66,6 +70,7 @@ class SetListFormViewModelTest {
     fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         every { getSongsUseCase() } returns flowOf(listOf(song1, song2))
+        every { getSetListsUseCase() } returns flowOf(emptyList())
     }
 
     @After
@@ -75,7 +80,14 @@ class SetListFormViewModelTest {
 
     private fun createViewModel(id: String? = null): SetListFormViewModel {
         val savedStateHandle = if (id == null) SavedStateHandle() else SavedStateHandle(mapOf("id" to id))
-        return SetListFormViewModel(savedStateHandle, getSetListUseCase, saveSetListUseCase, deleteSetListUseCase, getSongsUseCase)
+        return SetListFormViewModel(
+            savedStateHandle,
+            getSetListUseCase,
+            saveSetListUseCase,
+            deleteSetListUseCase,
+            getSongsUseCase,
+            getSetListsUseCase,
+        )
     }
 
     @Test
@@ -213,5 +225,59 @@ class SetListFormViewModelTest {
 
         val state = viewModel.uiState.value as SetListFormUiState.Editing
         assertEquals(listOf("2", "1"), state.form.orderedSongIds)
+    }
+
+    private fun SetListFormViewModel.form() = (uiState.value as SetListFormUiState.Editing).form
+
+    @Test
+    fun `setting a label trims it and closes the editor`() = runTest {
+        val viewModel = createViewModel()
+
+        viewModel.onEvent(SetListFormUiEvent.ShowLabelEditor("1"))
+        assertEquals("1", viewModel.form().labelEditorSongId)
+        viewModel.onEvent(SetListFormUiEvent.SetLabel("1", "  Entrada "))
+
+        assertEquals(mapOf("1" to "Entrada"), viewModel.form().songLabels)
+        assertNull(viewModel.form().labelEditorSongId)
+    }
+
+    @Test
+    fun `blank label and removed song discard the label`() = runTest {
+        val viewModel = createViewModel()
+        viewModel.onEvent(SetListFormUiEvent.SetLabel("1", "Entrada"))
+        viewModel.onEvent(SetListFormUiEvent.SetLabel("2", "Salmo"))
+
+        viewModel.onEvent(SetListFormUiEvent.SetLabel("1", " "))
+        viewModel.onEvent(SetListFormUiEvent.RemoveSong("2"))
+
+        assertTrue(viewModel.form().songLabels.isEmpty())
+    }
+
+    @Test
+    fun `suggestions are the distinct labels of the set lists in order`() = runTest {
+        every { getSetListsUseCase() } returns flowOf(
+            listOf(
+                existingSetList.copy(songLabels = mapOf("1" to "Salmo", "2" to "Entrada")),
+                existingSetList.copy(id = "2", songLabels = mapOf("1" to "entrada", "2" to "Comunhão")),
+            ),
+        )
+
+        val viewModel = createViewModel()
+
+        assertEquals(listOf("Comunhão", "Entrada", "Salmo"), viewModel.form().labelSuggestions)
+    }
+
+    @Test
+    fun `labels are loaded and saved with the set list`() = runTest {
+        every { getSetListUseCase("1") } returns flowOf(existingSetList.copy(songLabels = mapOf("1" to "Entrada")))
+        val viewModel = createViewModel(id = "1")
+        val saved = slot<SetList>()
+        coEvery { saveSetListUseCase(capture(saved)) } returns Unit
+        assertEquals(mapOf("1" to "Entrada"), viewModel.form().songLabels)
+
+        viewModel.onEvent(SetListFormUiEvent.SetLabel("2", "not in the set list"))
+        viewModel.onEvent(SetListFormUiEvent.Save)
+
+        assertEquals(mapOf("1" to "Entrada"), saved.captured.songLabels)
     }
 }

@@ -59,6 +59,15 @@ class ConcertViewModelTest {
     }
 
     @Test
+    fun `exposes the song labels of the set-list`() {
+        val labels = mapOf("1" to "Entrada")
+
+        val state = state(SetListSongs(setList.copy(songLabels = labels), songs)) as ConcertUiState.Success
+
+        assertEquals(labels, state.songLabels)
+    }
+
+    @Test
     fun `missing set-list is not found`() {
         assertEquals(ConcertUiState.NotFound, state(null))
     }

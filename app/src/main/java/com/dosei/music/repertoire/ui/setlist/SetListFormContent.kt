@@ -4,6 +4,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,6 +18,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
@@ -35,6 +41,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -43,10 +50,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dosei.music.repertoire.R
@@ -218,6 +228,8 @@ private fun SetListFormFields(padding: PaddingValues, form: SetListFormState, on
                     SetListSongRow(
                         title = song?.title.orEmpty(),
                         artist = song?.artist.orEmpty(),
+                        label = form.songLabels[songId],
+                        onLabelClick = { onEvent(SetListFormUiEvent.ShowLabelEditor(songId)) },
                         isDragging = isDragging,
                         onRemove = { onEvent(SetListFormUiEvent.RemoveSong(songId)) },
                         dragHandleModifier = Modifier.longPressDraggableHandle(),
@@ -249,12 +261,23 @@ private fun SetListFormFields(padding: PaddingValues, form: SetListFormState, on
     if (form.isSongPickerVisible) {
         SongPickerSheet(form = form, onEvent = onEvent)
     }
+
+    form.labelEditorSongId?.let { songId ->
+        LabelDialog(
+            initialLabel = form.songLabels[songId].orEmpty(),
+            suggestions = form.labelSuggestions,
+            onConfirm = { onEvent(SetListFormUiEvent.SetLabel(songId, it)) },
+            onDismiss = { onEvent(SetListFormUiEvent.DismissLabelEditor) },
+        )
+    }
 }
 
 @Composable
 private fun SetListSongRow(
     title: String,
     artist: String,
+    label: String?,
+    onLabelClick: () -> Unit,
     isDragging: Boolean,
     onRemove: () -> Unit,
     dragHandleModifier: Modifier,
@@ -275,6 +298,15 @@ private fun SetListSongRow(
                 modifier = dragHandleModifier.padding(12.dp),
             )
             Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = label?.let { stringResource(R.string.str_song_label_format, it) }
+                        ?: stringResource(R.string.str_setlist_form_add_label_action),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .clickable(onClick = onLabelClick)
+                        .padding(vertical = 4.dp),
+                )
                 Text(title, style = MaterialTheme.typography.bodyLarge)
                 if (artist.isNotBlank()) {
                     Text(
@@ -292,6 +324,55 @@ private fun SetListSongRow(
             }
         }
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LabelDialog(
+    initialLabel: String,
+    suggestions: List<String>,
+    onConfirm: (String) -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var label by rememberSaveable { mutableStateOf(initialLabel) }
+
+    AlertDialog(
+        modifier = modifier,
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.str_setlist_form_label_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                OutlinedTextField(
+                    value = label,
+                    onValueChange = { label = it },
+                    label = { Text(stringResource(R.string.str_setlist_form_field_label)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.Sentences,
+                        imeAction = ImeAction.Done,
+                    ),
+                    keyboardActions = KeyboardActions(onDone = { onConfirm(label) }),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    suggestions.forEach { suggestion ->
+                        SuggestionChip(onClick = { onConfirm(suggestion) }, label = { Text(suggestion) })
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(label) }) {
+                Text(stringResource(R.string.str_setlist_form_save_action))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.str_setlist_form_delete_cancel_action))
+            }
+        },
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -363,6 +444,7 @@ private val sampleFormState = SetListFormState(
     tagsText = "acústico",
     orderedSongIds = listOf("1", "2"),
     availableSongs = sampleSongs,
+    songLabels = mapOf("1" to "Entrada"),
     isEditing = true,
 )
 
@@ -436,6 +518,19 @@ private fun SetListFormContentPickerOpenPreview() {
             ),
             onEvent = {},
             onBack = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun LabelDialogPreview() {
+    MinuetTheme {
+        LabelDialog(
+            initialLabel = "Entrada",
+            suggestions = listOf("Ato Penitencial", "Entrada", "Salmo do dia"),
+            onConfirm = {},
+            onDismiss = {},
         )
     }
 }

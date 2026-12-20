@@ -15,6 +15,7 @@ fun SongViewScreen(
     modifier: Modifier = Modifier,
     closesPresentation: Boolean = false,
     chartModifier: Modifier = Modifier,
+    subtitle: String? = null,
     viewModel: SongViewViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -34,5 +35,6 @@ fun SongViewScreen(
         modifier = modifier,
         closesPresentation = closesPresentation,
         chartModifier = chartModifier,
+        subtitle = subtitle,
     )
 }

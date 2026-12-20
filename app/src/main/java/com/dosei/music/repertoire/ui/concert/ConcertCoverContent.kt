@@ -66,14 +66,19 @@ fun ConcertCoverContent(
                     text = stringResource(R.string.str_setlist_form_not_found),
                     modifier = Modifier.align(Alignment.Center),
                 )
-                is ConcertUiState.Success -> Cover(uiState.title, uiState.songs)
+                is ConcertUiState.Success -> Cover(uiState.title, uiState.songs, uiState.songLabels)
             }
         }
     }
 }
 
 @Composable
-private fun Cover(title: String, songs: List<Song>, modifier: Modifier = Modifier) {
+private fun Cover(
+    title: String,
+    songs: List<Song>,
+    songLabels: Map<String, String>,
+    modifier: Modifier = Modifier,
+) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(32.dp),
@@ -94,8 +99,11 @@ private fun Cover(title: String, songs: List<Song>, modifier: Modifier = Modifie
             item { Text(stringResource(R.string.str_setlist_form_songs_empty_message)) }
         }
         items(songs, key = { it.id }) { song ->
+            val name = songLabels[song.id]
+                ?.let { "${stringResource(R.string.str_song_label_format, it)} ${song.title}" }
+                ?: song.title
             Text(
-                text = stringResource(R.string.str_concert_cover_song_format, song.title),
+                text = stringResource(R.string.str_concert_cover_song_format, name),
                 style = MaterialTheme.typography.titleLarge,
             )
         }
@@ -110,7 +118,7 @@ private fun ConcertCoverContentPreview() {
     }
     MinuetTheme {
         ConcertCoverContent(
-            uiState = ConcertUiState.Success("Show de sábado", songs),
+            uiState = ConcertUiState.Success("Show de sábado", songs, mapOf("0" to "Entrada")),
             onClose = {},
             onPrevious = {},
             onNext = {},

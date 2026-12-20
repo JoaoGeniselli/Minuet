@@ -9,4 +9,6 @@ data class SetList(
     val tags: List<String>,
     val createdAt: Long,
     val orderedSongIds: List<String>,
+    /** Optional marker of each song within this set-list (e.g. "Entrada"), keyed by song id. */
+    val songLabels: Map<String, String> = emptyMap(),
 )

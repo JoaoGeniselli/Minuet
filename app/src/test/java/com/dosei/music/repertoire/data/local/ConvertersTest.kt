@@ -28,6 +28,13 @@ class ConvertersTest {
     }
 
     @Test
+    fun `map round-trips and empty string decodes to empty map`() {
+        val original = mapOf("id-1" to "Entrada", "id-2" to "Salmo, do dia")
+        assertEquals(original, converters.toStringMap(converters.fromStringMap(original)))
+        assertEquals(emptyMap<String, String>(), converters.toStringMap(""))
+    }
+
+    @Test
     fun `empty string decodes to empty list`() {
         assertEquals(emptyList<String>(), converters.toStringList(""))
     }

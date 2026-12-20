@@ -57,12 +57,13 @@ class SetListRepositoryImplTest {
             tags = emptyList(),
             createdAt = 200L,
             orderedSongIds = listOf("3"),
+            songLabels = mapOf("3" to "Entrada"),
         )
         coEvery { dao.upsert(any()) } returns Unit
 
         repository.saveSetList(setList)
 
-        coVerify { dao.upsert(match { it.id == "2" && it.title == "Ensaio" }) }
+        coVerify { dao.upsert(match { it.id == "2" && it.title == "Ensaio" && it.songLabels == setList.songLabels }) }
     }
 
     @Test

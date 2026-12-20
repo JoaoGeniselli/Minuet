@@ -27,7 +27,8 @@ O app é projetado como **smartphone-first**, com suporte a layout adaptativo pa
 ### Set-Lists
 - **Lista de set-lists** — visualize todos os set-lists com título e tags
 - **Criação e edição de set-list** — monte a ordem das músicas com suporte a drag-and-drop
-- **Apresentação de set-list** — capa com as músicas, uma tela por música e tela final; toque nas laterais para voltar e avançar, com a tela sempre ligada
+- **Marcador por música** — identifique opcionalmente cada música do set-list (ex.: "Entrada", "Salmo do dia"), com sugestões dos marcadores já usados
+- **Apresentação de set-list** — capa com as músicas e seus marcadores, uma tela por música e tela final; toque nas laterais para voltar e avançar, com a tela sempre ligada
 - Ações destrutivas (excluir set-list) exibem confirmação modal antes de prosseguir
 
 ---
@@ -55,6 +56,7 @@ O app é projetado como **smartphone-first**, com suporte a layout adaptativo pa
 | `tags` | `List<String>` | Categorias ou etiquetas |
 | `createdAt` | `Long` (timestamp) | Data de criação |
 | `orderedSongIds` | `List<String>` | IDs das músicas em ordem de apresentação |
+| `songLabels` | `Map<String, String>` | Marcador opcional de cada música, por ID |
 
 ---
 

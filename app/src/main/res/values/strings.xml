@@ -89,4 +89,8 @@
     <string name="str_auth_sign_out_confirm_title">Sair da conta?</string>
     <string name="str_auth_sign_out_confirm_message">Para usar o app de novo, você precisará informar e-mail e senha, com internet.</string>
     <string name="str_auth_sign_out_cancel_action">Cancelar</string>
+    <string name="str_song_label_format">[%1$s]</string>
+    <string name="str_setlist_form_add_label_action">Adicionar marcador</string>
+    <string name="str_setlist_form_label_dialog_title">Marcador da música</string>
+    <string name="str_setlist_form_field_label">Ex.: Entrada, Salmo do dia</string>
 </resources>
