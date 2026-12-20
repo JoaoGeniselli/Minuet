@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,9 +27,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -48,12 +52,15 @@ fun SetListListContent(
     onAddSetListClick: () -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
+    onExportSetListClick: (SetList) -> Unit = {},
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     Scaffold(
         modifier = modifier,
         topBar = {
             TopAppBar(title = { Text(stringResource(R.string.str_setlists_title)) })
         },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             FloatingActionButton(onClick = onAddSetListClick) {
                 Icon(
@@ -69,7 +76,7 @@ fun SetListListContent(
             is SetListListUiState.Success -> if (uiState.setLists.isEmpty()) {
                 EmptyState(innerPadding)
             } else {
-                SetListList(innerPadding, uiState.setLists, onSetListClick, onEditSetListClick)
+                SetListList(innerPadding, uiState, onSetListClick, onEditSetListClick, onExportSetListClick)
             }
         }
     }
@@ -144,19 +151,23 @@ private fun ErrorState(padding: PaddingValues, onRetry: () -> Unit) {
 @Composable
 private fun SetListList(
     padding: PaddingValues,
-    setLists: List<SetList>,
+    state: SetListListUiState.Success,
     onSetListClick: (String) -> Unit,
     onEditSetListClick: (String) -> Unit,
+    onExportSetListClick: (SetList) -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = padding,
     ) {
-        items(setLists, key = { it.id }) { setList ->
+        items(state.setLists, key = { it.id }) { setList ->
             SetListListItem(
                 setList = setList,
                 onClick = { onSetListClick(setList.id) },
                 onEditClick = { onEditSetListClick(setList.id) },
+                onExportClick = { onExportSetListClick(setList) },
+                isExporting = state.exportingSetListId == setList.id,
+                canExport = state.exportingSetListId == null && setList.orderedSongIds.isNotEmpty(),
             )
         }
     }
@@ -168,6 +179,9 @@ fun SetListListItem(
     onClick: () -> Unit,
     onEditClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onExportClick: () -> Unit = {},
+    isExporting: Boolean = false,
+    canExport: Boolean = true,
 ) {
     ListItem(
         modifier = modifier.clickable(onClick = onClick),
@@ -186,6 +200,16 @@ fun SetListListItem(
                     ),
                     style = MaterialTheme.typography.labelLarge,
                 )
+                IconButton(onClick = onExportClick, enabled = canExport) {
+                    if (isExporting) {
+                        CircularProgressIndicator(Modifier.size(24.dp))
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.PictureAsPdf,
+                            contentDescription = stringResource(R.string.str_setlist_list_export_action),
+                        )
+                    }
+                }
                 IconButton(onClick = onEditClick) {
                     Icon(
                         imageVector = Icons.Default.Edit,
