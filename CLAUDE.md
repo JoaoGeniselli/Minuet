@@ -151,5 +151,7 @@ cd web && npm run dev                 # against the real project
 firebase emulators:start --only auth,firestore --project demo-minuet   # in another terminal
 cd web && npm run dev:emu             # against the emulators
 cd web && npm run build && npm run lint
+cd web && npm test                    # unit tests (Vitest)
+cd web && npm run test:emu            # write tests against the rules; emulators must be running
 firebase deploy --only hosting        # publish (firestore.rules: --only firestore:rules)
 ```

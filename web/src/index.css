@@ -75,3 +75,39 @@ textarea {
 }
 .chord { font-weight: 700; color: #1a3d8f; }
 @media (prefers-color-scheme: dark) { .chord { color: #8fb4ff; } }
+
+.fields.two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 40rem) { .fields.two { grid-template-columns: 1fr; } }
+.stack h3 { margin: 0; font-size: 1rem; }
+.numbered { counter-reset: item; }
+.numbered > li { counter-increment: item; }
+.numbered > li::before { content: counter(item) '.'; min-width: 1.8rem; opacity: 0.55; }
+.grow { flex: 1; }
+.grip { cursor: grab; opacity: 0.5; }
+.dragging { opacity: 0.4; }
+.label-input { width: 11rem; }
+.list li button.secondary { padding: 0.25rem 0.6rem; }
+.card-box { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem; }
+.picker-list { max-height: 18rem; overflow: auto; }
+label.inline { display: flex; gap: 0.6rem; align-items: baseline; width: 100%; }
+label.inline input { width: auto; }
+
+.songbook { display: grid; gap: 1.5rem; }
+.songbook-cover h1 { font-size: 1.8rem; text-align: center; margin: 2rem 0; }
+.songbook-cover ol { max-width: 36rem; margin: 0 auto; line-height: 1.8; }
+.songbook-page h2 { margin: 0; }
+.songbook-page p { margin: 0.2rem 0; }
+.songbook-label, .songbook-details { opacity: 0.75; }
+.songbook-page .chart { margin-top: 1rem; font-size: 0.9rem; }
+
+@media print {
+  @page { size: A4; margin: 15mm; }
+  :root { color-scheme: light; }
+  body { background: #fff; color: #000; }
+  .no-print { display: none !important; }
+  .shell main { max-width: none; padding: 0; }
+  .songbook-cover, .songbook-page { break-after: page; }
+  .songbook-page:last-child { break-after: auto; }
+  .songbook-page .chart { font-size: 10pt; white-space: pre-wrap; overflow: visible; }
+  .chord { color: #1a3d8f !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

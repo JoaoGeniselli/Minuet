@@ -2,7 +2,10 @@ import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-do
 import { AuthProvider, useAuth } from './auth/AuthContext'
 import { RepertoireProvider } from './data/RepertoireContext'
 import { LoginPage } from './pages/LoginPage'
+import { SetListFormPage } from './pages/SetListFormPage'
+import { SetListPrintPage } from './pages/SetListPrintPage'
 import { SetListsPage } from './pages/SetListsPage'
+import { SetListViewPage } from './pages/SetListViewPage'
 import { SongFormPage } from './pages/SongFormPage'
 import { SongViewPage } from './pages/SongViewPage'
 import { SongsPage } from './pages/SongsPage'
@@ -31,6 +34,10 @@ function Shell() {
             <Route path="/songs/:id" element={<SongViewPage />} />
             <Route path="/songs/:id/edit" element={<SongFormPage />} />
             <Route path="/setlists" element={<SetListsPage />} />
+            <Route path="/setlists/new" element={<SetListFormPage />} />
+            <Route path="/setlists/:id" element={<SetListViewPage />} />
+            <Route path="/setlists/:id/edit" element={<SetListFormPage />} />
+            <Route path="/setlists/:id/print" element={<SetListPrintPage />} />
             <Route path="*" element={<Navigate to="/songs" replace />} />
           </Routes>
         </main>
