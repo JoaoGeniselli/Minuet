@@ -1,11 +1,6 @@
 import { initializeApp } from 'firebase/app'
 import { connectAuthEmulator, getAuth } from 'firebase/auth'
-import {
-  connectFirestoreEmulator,
-  initializeFirestore,
-  persistentLocalCache,
-  persistentMultipleTabManager,
-} from 'firebase/firestore'
+import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore'
 
 const useEmulators = import.meta.env.VITE_USE_EMULATORS === 'true'
 
@@ -25,9 +20,7 @@ const app = initializeApp(
 
 export const auth = getAuth(app)
 
-export const db = initializeFirestore(app, {
-  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
-})
+export const db = getFirestore(app)
 
 if (useEmulators) {
   connectAuthEmulator(auth, 'http://localhost:9099', { disableWarnings: true })
