@@ -1,6 +1,8 @@
 import { FirebaseError } from 'firebase/app'
 
 export function toAuthMessage(error: unknown): string {
+  // The user-facing text is deliberately vague; the code is kept for whoever has the console open.
+  console.warn('Auth error:', error)
   if (error instanceof FirebaseError) {
     switch (error.code) {
       case 'auth/network-request-failed':
