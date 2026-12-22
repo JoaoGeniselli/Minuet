@@ -134,3 +134,22 @@ firebase emulators:exec --only auth,firestore --project demo-minuet "./gradlew c
 - Don't hardcode strings visible to the user — use `strings.xml`.
 - Don't create God-classes. If a ViewModel exceeds ~300 lines, split the feature.
 - Don't use `GlobalScope` — use structured concurrency with `viewModelScope` or `lifecycleScope`.
+---
+
+## Web client (`web/`)
+
+Browser version of the app: React + TypeScript + Vite, using the Firebase JS SDK against the same Firestore project
+as the Android app. It is a separate codebase; the shared contract is the Firestore schema and `firestore.rules`.
+
+- Firestore documents must keep the same fields as Android (`data/remote/FirestoreDocuments.kt`): `ownerId` and
+  `memberIds == [ownerId]` on create, per-user `tonalAdjustment` under `users/{uid}/songPrefs`.
+- Firebase project: `minuet-1f639` (`.firebaserc`). Hosting serves `web/dist`.
+- UI text is in Portuguese (pt-BR).
+
+```bash
+cd web && npm run dev                 # against the real project
+firebase emulators:start --only auth,firestore --project demo-minuet   # in another terminal
+cd web && npm run dev:emu             # against the emulators
+cd web && npm run build && npm run lint
+firebase deploy --only hosting        # publish (firestore.rules: --only firestore:rules)
+```
