@@ -72,7 +72,7 @@ function SongForm({ song }: { song: Song | null }) {
         key: key.trim(),
         content,
       })
-      navigate('/songs')
+      navigate(song ? `/songs/${song.id}` : '/songs')
     } catch {
       setFailure('Não foi possível salvar a música. Tente novamente.')
       setBusy(false)
@@ -131,7 +131,7 @@ function SongForm({ song }: { song: Song | null }) {
       {failure && <p role="alert" className="error">{failure}</p>}
       <div className="toolbar">
         <button type="submit" disabled={busy}>Salvar</button>
-        <Link to="/songs" className="button secondary">Cancelar</Link>
+        <Link to={song ? `/songs/${song.id}` : '/songs'} className="button secondary">Cancelar</Link>
         {song && <button type="button" className="danger" disabled={busy} onClick={remove}>Excluir</button>}
       </div>
     </form>

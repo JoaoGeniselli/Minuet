@@ -4,6 +4,7 @@ import { RepertoireProvider } from './data/RepertoireContext'
 import { LoginPage } from './pages/LoginPage'
 import { SetListsPage } from './pages/SetListsPage'
 import { SongFormPage } from './pages/SongFormPage'
+import { SongViewPage } from './pages/SongViewPage'
 import { SongsPage } from './pages/SongsPage'
 
 function Shell() {
@@ -27,6 +28,7 @@ function Shell() {
           <Routes>
             <Route path="/songs" element={<SongsPage />} />
             <Route path="/songs/new" element={<SongFormPage />} />
+            <Route path="/songs/:id" element={<SongViewPage />} />
             <Route path="/songs/:id/edit" element={<SongFormPage />} />
             <Route path="/setlists" element={<SetListsPage />} />
             <Route path="*" element={<Navigate to="/songs" replace />} />

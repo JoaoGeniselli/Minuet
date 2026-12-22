@@ -34,7 +34,7 @@ export function SongsPage() {
         <ul className="list">
           {visible.map((song) => (
             <li key={song.id}>
-              <Link to={`/songs/${song.id}/edit`}>{song.title}</Link>
+              <Link to={`/songs/${song.id}`}>{song.title}</Link>
               <span className="muted">{song.artist}</span>
               {song.key && <span className="badge">{song.key}</span>}
             </li>

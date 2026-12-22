@@ -65,3 +65,13 @@ textarea {
   border: 1px solid var(--border); background: transparent; color: inherit;
 }
 .chart-input { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; white-space: pre; overflow: auto; }
+
+.push { margin-left: auto; }
+.controls { padding: 0.5rem 0; border-block: 1px solid var(--border); }
+.controls button { padding: 0.3rem 0.7rem; }
+.chart {
+  margin: 0; overflow-x: auto; line-height: 1.35; tab-size: 4;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.chord { font-weight: 700; color: #1a3d8f; }
+@media (prefers-color-scheme: dark) { .chord { color: #8fb4ff; } }
