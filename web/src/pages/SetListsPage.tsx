@@ -1,9 +1,7 @@
-import { observeSetLists } from '../data/subscriptions'
-import { useObserved } from '../data/useObserved'
-import type { SetList } from '../domain'
+import { useRepertoire } from '../data/RepertoireContext'
 
-export function SetListsPage({ uid }: { uid: string }) {
-  const setLists = useObserved<SetList[]>(uid, observeSetLists)
+export function SetListsPage() {
+  const { setLists } = useRepertoire()
 
   if (setLists.status === 'loading') return <p>Carregando…</p>
   if (setLists.status === 'error') return <p role="alert" className="error">{setLists.message}</p>

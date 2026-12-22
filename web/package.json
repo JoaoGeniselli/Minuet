@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "dev:emu": "vite --mode emulator",
     "build:emu": "tsc -b && vite build --mode emulator",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:emu": "EMULATORS=1 vitest run --mode emulator"
   },
   "dependencies": {
     "firebase": "^13.5.1",

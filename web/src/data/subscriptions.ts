@@ -37,3 +37,23 @@ export const observeSetLists = (
   onError: (error: Error) => void,
 ): Unsubscribe =>
   observe(Collections.setLists, uid, setListFromDoc, (lists) => onData(lists.sort(byTitle)), onError)
+
+/** The user's own tonal adjustment of each song, keyed by song id. */
+export function observeAdjustments(
+  uid: string,
+  onData: (adjustments: Record<string, number>) => void,
+  onError: (error: Error) => void,
+): Unsubscribe {
+  return onSnapshot(
+    collection(db, Collections.users, uid, Collections.songPrefs),
+    (snapshot) => {
+      const adjustments: Record<string, number> = {}
+      snapshot.docs.forEach((doc) => {
+        const value = doc.data().tonalAdjustment
+        if (typeof value === 'number') adjustments[doc.id] = value
+      })
+      onData(adjustments)
+    },
+    onError,
+  )
+}

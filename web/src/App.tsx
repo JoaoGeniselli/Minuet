@@ -1,7 +1,9 @@
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './auth/AuthContext'
+import { RepertoireProvider } from './data/RepertoireContext'
 import { LoginPage } from './pages/LoginPage'
 import { SetListsPage } from './pages/SetListsPage'
+import { SongFormPage } from './pages/SongFormPage'
 import { SongsPage } from './pages/SongsPage'
 
 function Shell() {
@@ -12,7 +14,7 @@ function Shell() {
 
   return (
     <div className="shell">
-      <header>
+      <header className="no-print">
         <h1>Minuet</h1>
         <nav>
           <NavLink to="/songs">Músicas</NavLink>
@@ -20,13 +22,17 @@ function Shell() {
         </nav>
         <button type="button" className="link" onClick={signOut}>Sair</button>
       </header>
-      <main>
-        <Routes>
-          <Route path="/songs" element={<SongsPage key={user.uid} uid={user.uid} />} />
-          <Route path="/setlists" element={<SetListsPage key={user.uid} uid={user.uid} />} />
-          <Route path="*" element={<Navigate to="/songs" replace />} />
-        </Routes>
-      </main>
+      <RepertoireProvider key={user.uid} uid={user.uid}>
+        <main>
+          <Routes>
+            <Route path="/songs" element={<SongsPage />} />
+            <Route path="/songs/new" element={<SongFormPage />} />
+            <Route path="/songs/:id/edit" element={<SongFormPage />} />
+            <Route path="/setlists" element={<SetListsPage />} />
+            <Route path="*" element={<Navigate to="/songs" replace />} />
+          </Routes>
+        </main>
+      </RepertoireProvider>
     </div>
   )
 }

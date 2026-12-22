@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react'
-import { observeSongs } from '../data/subscriptions'
-import { useObserved } from '../data/useObserved'
-import type { Song } from '../domain'
+import { Link } from 'react-router-dom'
+import { useRepertoire } from '../data/RepertoireContext'
 
-export function SongsPage({ uid }: { uid: string }) {
-  const songs = useObserved<Song[]>(uid, observeSongs)
+export function SongsPage() {
+  const { songs } = useRepertoire()
   const [search, setSearch] = useState('')
 
   const visible = useMemo(() => {
@@ -19,20 +18,23 @@ export function SongsPage({ uid }: { uid: string }) {
   if (songs.status === 'error') return <p role="alert" className="error">{songs.message}</p>
 
   return (
-    <section>
-      <input
-        type="search"
-        placeholder="Buscar por título ou artista"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+    <section className="stack">
+      <div className="toolbar">
+        <input
+          type="search"
+          placeholder="Buscar por título ou artista"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <Link to="/songs/new" className="button">Nova música</Link>
+      </div>
       {visible.length === 0 ? (
         <p className="muted">{songs.data.length === 0 ? 'Nenhuma música ainda.' : 'Nenhum resultado.'}</p>
       ) : (
         <ul className="list">
           {visible.map((song) => (
             <li key={song.id}>
-              <strong>{song.title}</strong>
+              <Link to={`/songs/${song.id}/edit`}>{song.title}</Link>
               <span className="muted">{song.artist}</span>
               {song.key && <span className="badge">{song.key}</span>}
             </li>

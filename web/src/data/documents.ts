@@ -1,7 +1,12 @@
 import type { DocumentData } from 'firebase/firestore'
 import type { SetList, Song } from '../domain'
 
-export const Collections = { songs: 'songs', setLists: 'setlists' } as const
+export const Collections = {
+  songs: 'songs',
+  setLists: 'setlists',
+  users: 'users',
+  songPrefs: 'songPrefs',
+} as const
 
 const str = (value: unknown): string => (typeof value === 'string' ? value : '')
 
