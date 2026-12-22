@@ -111,3 +111,5 @@ label.inline input { width: auto; }
   .songbook-page .chart { font-size: 10pt; white-space: pre-wrap; overflow: visible; }
   .chord { color: #1a3d8f !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+.emulator-notice { margin: 0; padding: 0.4rem 1rem; text-align: center; background: #ffe08a; color: #3d2f00; font-size: 0.85rem; }

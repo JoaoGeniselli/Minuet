@@ -2,7 +2,7 @@ import { initializeApp } from 'firebase/app'
 import { connectAuthEmulator, getAuth } from 'firebase/auth'
 import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore'
 
-const useEmulators = import.meta.env.VITE_USE_EMULATORS === 'true'
+export const useEmulators = import.meta.env.VITE_USE_EMULATORS === 'true'
 
 // These values identify the project and are not secrets; access is enforced by the Firestore rules.
 const app = initializeApp(

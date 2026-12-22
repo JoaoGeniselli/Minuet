@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './auth/AuthContext'
+import { useEmulators } from './firebase'
 import { RepertoireProvider } from './data/RepertoireContext'
 import { LoginPage } from './pages/LoginPage'
 import { SetListFormPage } from './pages/SetListFormPage'
@@ -10,14 +11,30 @@ import { SongFormPage } from './pages/SongFormPage'
 import { SongViewPage } from './pages/SongViewPage'
 import { SongsPage } from './pages/SongsPage'
 
+function EmulatorNotice() {
+  return useEmulators ? (
+    <p className="emulator-notice no-print">
+      Modo emulador: os dados e usuários são locais, não os do projeto real.
+    </p>
+  ) : null
+}
+
 function Shell() {
   const { user, signOut } = useAuth()
 
   if (user === undefined) return <p className="center">Carregando…</p>
-  if (user === null) return <LoginPage />
+  if (user === null) {
+    return (
+      <>
+        <EmulatorNotice />
+        <LoginPage />
+      </>
+    )
+  }
 
   return (
     <div className="shell">
+      <EmulatorNotice />
       <header className="no-print">
         <h1>Minuet</h1>
         <nav>
